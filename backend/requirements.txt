@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+sqlalchemy
+aiosqlite
+celery
+redis
+python-multipart
+aiofiles

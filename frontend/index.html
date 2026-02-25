@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Clipper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <h1>🎬 Video Clipper</h1>
+
+    <!-- Section 1: Record -->
+    <div class="card" id="record-section">
+        <h2>Step 1 — Record Video</h2>
+        <video id="camera-preview" autoplay muted playsinline></video>
+        <div class="btn-group">
+            <button id="start-btn" class="btn green">▶ Start Recording</button>
+            <button id="stop-btn"  class="btn red" disabled>⏹ Stop Recording</button>
+        </div>
+        <p id="timer" class="timer">00:00</p>
+    </div>
+
+    <!-- Section 2: Preview + Timestamps -->
+    <div class="card hidden" id="clip-section">
+        <h2>Step 2 — Preview & Add Timestamps</h2>
+        <video id="recorded-preview" controls></video>
+        <p id="current-time-display" class="time-display">▶ Play karo aur time note karo</p>
+
+        <div id="timestamps-container">
+            <div class="timestamp-row">
+                <input type="number" placeholder="Start (sec)" class="start-time" step="0.1" min="0">
+                <input type="number" placeholder="End (sec)"   class="end-time"   step="0.1" min="0">
+                <input type="text"   placeholder="Clip Name"   class="clip-name">
+                <button class="btn red remove-row">✕</button>
+            </div>
+        </div>
+
+        <div class="btn-group" style="margin-top:15px;">
+            <button id="add-row-btn" class="btn blue">+ Add Timestamp</button>
+            <button id="cut-btn"     class="btn green">✂ Cut Clips</button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progress-container" class="hidden">
+            <div class="progress-bar-bg">
+                <div id="progress-bar" class="progress-bar-fill"></div>
+            </div>
+            <p id="progress-text">0 / 0 clips</p>
+        </div>
+
+        <div id="status-msg"></div>
+    </div>
+
+    <!-- Section 3: Dashboard -->
+    <div class="card hidden" id="dashboard-section">
+        <h2>Step 3 — Your Clips</h2>
+        <table id="clips-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Clip Name</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Duration</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="clips-body"></tbody>
+        </table>
+        <p id="no-clips" class="hidden" style="color:#64748b;text-align:center;padding:20px;">
+            Abhi koi clips nahi hain
+        </p>
+    </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

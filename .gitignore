@@ -1,0 +1,16 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+
+# Uploaded videos and clips
+uploads/
+clips/
+
+# Environment
+.env
+
+# VS Code
+.vscode/
